@@ -179,7 +179,7 @@ fi
 if [[ "$INSTALL_DOCKER" =~ ^([yY][eE][sS]|[yY])$ ]]; then
   echo -e
   if [[ -z "$(command -v docker)" ]]; then
-    curl -fsSL https://docker.com | bash
+    curl -fsSL https://get.docker.com | sh
   fi
   if [[ -n "$USERNAME" ]]; then
     usermod -aG docker "$USERNAME"
@@ -192,7 +192,9 @@ fi
 if [[ "$INSTALL_DOCKER_COMPOSE" =~ ^([yY][eE][sS]|[yY])$ ]]; then
   echo -e
   if [[ -z "$(command -v docker-compose)" ]]; then
-    curl -L "https://github.com(uname -s)-$(uname -m)" -o /usr/local/bin/docker-compose
+    OS=$(uname -s | tr '[:upper:]' '[:lower:]')
+    ARCH=$(uname -m)
+    curl -fsSL "https://github.com{OS}-${ARCH}" -o /usr/local/bin/docker-compose
     chmod +x /usr/local/bin/docker-compose
   fi
   echo -e "Docker Compose Installed."
