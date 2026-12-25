@@ -35,8 +35,8 @@ done
 
 if [[ -n $HELP ]]; then
   echo -e "\nUsage: ./start [-ah]"
-  echo -e "       curl -sL rx-doc.ru/start | sudo bash"
-  echo -e "       curl -sL rx-doc.ru/start | sudo bash -s -- -a\n"
+  echo -e "       curl -sL doc.rox-net.ru/start | sudo bash"
+  echo -e "       curl -sL doc.rox-net.ru/start | sudo bash -s -- -a\n"
   echo -e "Flags:"
   echo -e "       -a : run setup script automatically"
   echo -e "       -h : prints this lovely message, then exits"
